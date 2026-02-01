@@ -1,0 +1,111 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "NHL Wildcard Standings Configuration",
+  "type": "object",
+  "properties": {
+    "enabled": {
+      "type": "boolean",
+      "title": "Enabled",
+      "description": "Enable or disable the NHL wildcard standings display",
+      "default": true
+    },
+    "update_interval": {
+      "type": "integer",
+      "title": "Update Interval (seconds)",
+      "description": "How often to fetch new standings data from the NHL API",
+      "default": 1800,
+      "minimum": 300,
+      "maximum": 86400
+    },
+    "display_duration": {
+      "type": "integer",
+      "title": "Display Duration (seconds)",
+      "description": "How long to show the standings before rotating to next display",
+      "default": 20,
+      "minimum": 5,
+      "maximum": 300
+    },
+    "conference": {
+      "type": "string",
+      "title": "Conference",
+      "description": "Which conference standings to display",
+      "enum": ["Eastern", "Western", "Both"],
+      "default": "Both"
+    },
+    "show_division_leaders": {
+      "type": "boolean",
+      "title": "Show Division Leaders",
+      "description": "Include division leaders in the standings display",
+      "default": true
+    },
+    "teams_to_display": {
+      "type": "integer",
+      "title": "Teams to Display",
+      "description": "Number of teams to show per conference",
+      "default": 8,
+      "minimum": 3,
+      "maximum": 16
+    },
+    "scroll_speed": {
+      "type": "number",
+      "title": "Scroll Speed",
+      "description": "Speed of scrolling animation (higher = faster)",
+      "default": 1.0,
+      "minimum": 0.5,
+      "maximum": 5.0
+    },
+    "team_color": {
+      "type": "array",
+      "title": "Team Name Color (RGB)",
+      "description": "RGB color values for team names",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "default": [255, 255, 255]
+    },
+    "stats_color": {
+      "type": "array",
+      "title": "Statistics Color (RGB)",
+      "description": "RGB color values for statistics text",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "default": [200, 200, 200]
+    },
+    "header_color": {
+      "type": "array",
+      "title": "Header Color (RGB)",
+      "description": "RGB color values for section headers",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "default": [0, 150, 255]
+    },
+    "wildcard_color": {
+      "type": "array",
+      "title": "Wildcard Team Color (RGB)",
+      "description": "RGB color values to highlight wildcard teams",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "default": [255, 165, 0]
+    }
+  },
+  "required": ["enabled"]
+}

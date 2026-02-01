@@ -1,0 +1,15 @@
+{
+  "nhl-wildcard-standings": {
+    "enabled": true,
+    "update_interval": 1800,
+    "display_duration": 20,
+    "conference": "Both",
+    "show_division_leaders": true,
+    "teams_to_display": 8,
+    "scroll_speed": 1.0,
+    "team_color": [255, 255, 255],
+    "stats_color": [200, 200, 200],
+    "header_color": [0, 150, 255],
+    "wildcard_color": [255, 165, 0]
+  }
+}
